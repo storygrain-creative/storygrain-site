@@ -69,8 +69,9 @@ async function addNote(key, dealId, title, content) {
 }
 
 async function addTask(key, dealId, content) {
-  const due = new Date(Date.now() + 24 * 3600 * 1000);
-  due.setUTCHours(15, 0, 0, 0); // 9am Central
+  // Next morning, Central time (9am CST = 15:00 UTC)
+  const due = new Date(today() + 'T15:00:00Z');
+  due.setUTCDate(due.getUTCDate() + 1);
   const me = await call(key, 'GET', '/workspace_members').catch(() => ({ data: [] }));
   const owner = (me.data || []).find((m) => m.email_address === OWNER);
   await call(key, 'POST', '/tasks', {
