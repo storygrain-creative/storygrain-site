@@ -6,11 +6,14 @@
 // the record of truth and this email is the alert.
 //
 // Signed client agreements also send the client their own copy of the signed
-// PDF with a welcome note.
+// PDF with a welcome note. Leads and signed agreements also go into Attio
+// (see ../lib/attio.mjs).
 //
 // Setup (once): add RESEND_API_KEY in Netlify > Project configuration >
 // Environment variables. Until that key exists this function does nothing,
 // and Netlify's built-in notification keeps working.
+
+import { toAttio } from '../lib/attio.mjs';
 
 const TO = 'hello@storygrain.co';
 const FROM = 'Storygrain Forms <forms@storygrain.co>';
@@ -239,10 +242,14 @@ async function send(key, body) {
 }
 
 export const handler = async (event) => {
-  const key = process.env.RESEND_API_KEY;
-  if (!key) { console.log('RESEND_API_KEY not set; skipping branded email.'); return { statusCode: 200, body: 'skipped' }; }
   let payload;
   try { payload = JSON.parse(event.body).payload; } catch { return { statusCode: 400, body: 'bad payload' }; }
+
+  // New leads and signed agreements go straight into Attio.
+  await toAttio(payload);
+
+  const key = process.env.RESEND_API_KEY;
+  if (!key) { console.log('RESEND_API_KEY not set; skipping branded email.'); return { statusCode: 200, body: 'skipped' }; }
 
   const msg = render(payload);
   const ok = await send(key, { from: FROM, to: [TO], subject: msg.subject, html: msg.html, text: msg.text, ...(msg.replyTo ? { reply_to: msg.replyTo } : {}), ...(msg.attachments.length ? { attachments: msg.attachments } : {}) });
