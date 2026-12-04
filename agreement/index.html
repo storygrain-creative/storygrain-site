@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Client Agreement | Storygrain Creative</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#2D3A33">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--forest:#2D3A33;--sage:#A9B59B;--cream:#F1EDE6;--card:#F8F5EF;--ink:#1C1F1D;--muted:#5B625C;--line:#D9D3C7;--tint:#E6E1D6;--err:#9B3B2E}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased;text-wrap:pretty}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--forest);outline-offset:3px;border-radius:4px}
+header{background:var(--forest);color:var(--cream)}
+header .wrap{padding-block:26px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--cream)}
+.brand .m{width:16px;height:38px;color:var(--sage)} .brand .w{width:160px;height:17px}
+.top .mono{color:var(--sage)}
+header h1{margin-top:36px;font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+header p{margin-top:12px;color:rgba(241,237,230,.82);max-width:54ch}
+.steps{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.steps span{border:1px solid rgba(169,181,155,.5);border-radius:999px;padding:6px 12px;color:var(--sage)}
+main .wrap{padding-block:28px 64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 20px;margin-bottom:18px}
+@media(min-width:600px){.card{padding:30px 32px}}
+.label{color:var(--muted);margin-bottom:14px}
+.pkgs{display:grid;gap:10px}
+@media(min-width:640px){.pkgs{grid-template-columns:repeat(3,1fr)}}
+.pkg{position:relative;display:block;border:1.5px solid var(--line);border-radius:12px;padding:16px;background:#fff;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.pkg input{position:absolute;opacity:0}
+.pkg b{display:block;font-size:1.05rem}
+.pkg .pr{font-weight:800;font-size:1.35rem;margin-top:4px;color:var(--forest)}
+.pkg .pr small{font-weight:500;font-size:.85rem;color:var(--muted)}
+.pkg .ds{margin-top:6px;font-size:.85rem;color:var(--muted)}
+.pkg:has(input:checked){border-color:var(--forest);box-shadow:0 0 0 3px rgba(45,58,51,.12)}
+.pkg:has(input:focus-visible){outline:2px solid var(--forest);outline-offset:2px}
+.terms{display:grid;gap:12px;font-size:.95rem}
+.terms p b{font-weight:600}
+.terms h3{font-size:.72rem;font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-top:10px}
+.fields{display:grid;gap:16px}
+.two{display:grid;gap:16px}
+@media(min-width:600px){.two{grid-template-columns:1fr 1fr}}
+label.f{display:grid;gap:6px;font-weight:600;font-size:.92rem}
+label.f small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],input[type=month]{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
+input:focus{outline:2px solid var(--forest);outline-offset:1px;border-color:var(--forest)}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:.95rem;cursor:pointer}
+.check input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--forest)}
+.sighead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.sighead b{font-weight:600}
+.clear{background:none;border:0;padding:8px 4px;font:inherit;font-size:.9rem;color:var(--muted);text-decoration:underline;cursor:pointer;min-height:44px}
+.pad{position:relative;height:200px;border:1.5px dashed var(--sage);border-radius:12px;background:#fff;touch-action:none;overflow:hidden}
+.pad.bad{border-color:var(--err)}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.pad .line{position:absolute;left:24px;right:24px;bottom:46px;border-top:1px solid var(--line);pointer-events:none}
+.pad .x{position:absolute;left:24px;bottom:52px;color:var(--muted);font-size:1.1rem;pointer-events:none}
+.pad .hint{position:absolute;inset:auto 0 16px;text-align:center;color:var(--muted);pointer-events:none;transition:opacity .2s}
+.pad.has .hint{opacity:0}
+.meta{margin-top:10px;color:var(--muted);font-size:.85rem}
+.err{color:var(--err);font-size:.9rem;margin-top:8px;min-height:1.2em}
+button.go,a.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:999px;background:var(--forest);color:var(--cream);font:inherit;font-weight:600;font-size:1.05rem;cursor:pointer;text-decoration:none}
+button.go:disabled{opacity:.6;cursor:default}
+.done{display:none;text-align:center;padding:48px 24px}
+.done.on{display:block}
+.done svg.ok{width:56px;height:56px;color:var(--forest);animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.done h2{margin-top:16px;font-size:1.7rem;font-weight:800;letter-spacing:-.02em}
+.done p{margin-top:8px;color:var(--muted);max-width:44ch;margin-inline:auto}
+.done .go{margin-top:24px;max-width:380px;margin-inline:auto}
+.ghost{margin-top:14px;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--forest);font-weight:600;color:var(--forest);text-decoration:none}
+.hide{position:absolute;left:-9999px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="sg-mark" viewBox="30 30 172.4 400"><path fill="currentColor" fill-rule="nonzero" transform="translate(-33.21,-14.81) scale(0.96216)" d="M68.576,261.172C61.111,268.260 65.241,339.837 116.769,374.726C162.169,405.465 186.120,404.395 229.743,462.306C256.833,407.864 221.798,348.760 164.206,317.936C137.459,303.622 113.824,290.711 68.576,261.172ZM80.337,149.884C63.739,236.819 144.836,274.809 159.068,283.302C195.333,304.945 203.330,307.549 237.235,349.430C257.868,304.022 236.383,242.703 178.347,208.503C151.943,192.944 132.535,183.903 80.337,149.884ZM146.998,46.574C127.227,69.474 131.690,119.294 143.882,139.612C167.914,179.664 190.372,173.255 236.967,231.032C248.031,217.300 245.006,178.319 233.134,153.162C212.217,108.838 172.708,106.866 146.998,46.574Z"/></symbol><symbol id="sg-word" viewBox="28 28 686 74"><path fill="currentColor" fill-rule="nonzero" transform="translate(30.00,100.00) scale(1.00000)" d="M31.6 1.4000000000000001Q23.0 1.4000000000000001 15.05 -0.7500000000000001Q7.1000000000000005 -2.9000000000000004 2.1 -6.300000000000001L8.6 -20.900000000000002Q13.3 -17.900000000000002 19.450000000000003 -15.950000000000001Q25.6 -14.0 31.700000000000003 -14.0Q35.800000000000004 -14.0 38.300000000000004 -14.75Q40.800000000000004 -15.5 41.95 -16.75Q43.1 -18.0 43.1 -19.700000000000003Q43.1 -22.1 40.900000000000006 -23.5Q38.7 -24.900000000000002 35.2 -25.800000000000004Q31.700000000000003 -26.700000000000003 27.450000000000003 -27.6Q23.200000000000003 -28.5 18.950000000000003 -29.9Q14.700000000000001 -31.3 11.200000000000001 -33.550000000000004Q7.7 -35.800000000000004 5.5 -39.45Q3.3000000000000003 -43.1 3.3000000000000003 -48.7Q3.3000000000000003 -55.0 6.750000000000001 -60.1Q10.200000000000001 -65.2 17.1 -68.30000000000001Q24.0 -71.4 34.300000000000004 -71.4Q41.2 -71.4 47.85 -69.85Q54.5 -68.3 59.7 -65.3L53.6 -50.6Q48.6 -53.300000000000004 43.7 -54.650000000000006Q38.800000000000004 -56.0 34.2 -56.0Q30.1 -56.0 27.6 -55.150000000000006Q25.1 -54.300000000000004 24.0 -52.900000000000006Q22.900000000000002 -51.5 22.900000000000002 -49.7Q22.900000000000002 -47.400000000000006 25.050000000000004 -46.050000000000004Q27.200000000000003 -44.7 30.750000000000004 -43.85Q34.300000000000004 -43.0 38.550000000000004 -42.1Q42.800000000000004 -41.2 47.050000000000004 -39.85Q51.300000000000004 -38.5 54.800000000000004 -36.25Q58.300000000000004 -34.0 60.45 -30.35Q62.6 -26.700000000000003 62.6 -21.200000000000003Q62.6 -15.100000000000001 59.150000000000006 -9.950000000000001Q55.7 -4.800000000000001 48.85 -1.7000000000000002Q42.0 1.4000000000000001 31.6 1.4000000000000001ZM85.60000000000001 0.0V-54.300000000000004H64.10000000000001V-70.0H126.80000000000001V-54.300000000000004H105.4V0.0ZM168.5 1.4000000000000001Q160.1 1.4000000000000001 153.0 -1.2999999999999998Q145.9 -4.0 140.65 -8.95Q135.4 -13.9 132.5 -20.5Q129.6 -27.1 129.6 -35.0Q129.6 -42.900000000000006 132.5 -49.5Q135.4 -56.1 140.65 -61.05Q145.9 -66.0 153.0 -68.7Q160.1 -71.4 168.5 -71.4Q177.0 -71.4 184.05 -68.7Q191.10000000000002 -66.0 196.3 -61.05Q201.5 -56.1 204.45 -49.5Q207.4 -42.900000000000006 207.4 -35.0Q207.4 -27.1 204.45 -20.450000000000003Q201.5 -13.8 196.3 -8.9Q191.10000000000002 -4.0 184.05 -1.2999999999999998Q177.0 1.4000000000000001 168.5 1.4000000000000001ZM168.5 -15.0Q172.5 -15.0 175.95 -16.4Q179.4 -17.8 181.95 -20.450000000000003Q184.5 -23.1 185.95 -26.8Q187.4 -30.5 187.4 -35.0Q187.4 -39.6 185.95 -43.25Q184.5 -46.900000000000006 181.95 -49.550000000000004Q179.4 -52.2 175.95 -53.6Q172.5 -55.0 168.5 -55.0Q164.5 -55.0 161.05 -53.6Q157.6 -52.2 155.05 -49.550000000000004Q152.5 -46.900000000000006 151.05 -43.25Q149.6 -39.6 149.6 -35.0Q149.6 -30.5 151.05 -26.8Q152.5 -23.1 155.05 -20.450000000000003Q157.6 -17.8 161.05 -16.4Q164.5 -15.0 168.5 -15.0ZM216.8 0.0V-70.0H248.10000000000002Q263.40000000000003 -70.0 271.65000000000003 -63.05Q279.90000000000003 -56.1 279.90000000000003 -44.1Q279.90000000000003 -36.2 276.1 -30.450000000000003Q272.3 -24.700000000000003 265.35 -21.650000000000002Q258.40000000000003 -18.6 248.8 -18.6H227.8L236.60000000000002 -26.900000000000002V0.0ZM260.1 0.0 242.70000000000002 -25.5H263.8L281.3 0.0ZM236.60000000000002 -24.8 227.8 -33.9H247.60000000000002Q253.8 -33.9 256.85 -36.6Q259.90000000000003 -39.300000000000004 259.90000000000003 -44.1Q259.90000000000003 -49.0 256.85 -51.7Q253.8 -54.400000000000006 247.60000000000002 -54.400000000000006H227.8L236.60000000000002 -63.5ZM307.5 0.0V-29.6L312.1 -17.7L280.8 -70.0H301.7L324.3 -32.1H312.2L334.90000000000003 -70.0H354.1L322.90000000000003 -17.7L327.3 -29.6V0.0ZM395.20000000000005 0.6000000000000001Q387.20000000000005 0.6000000000000001 380.45000000000005 -2.05Q373.70000000000005 -4.7 368.75 -9.5Q363.8 -14.3 361.05 -20.8Q358.3 -27.3 358.3 -35.0Q358.3 -42.7 361.05 -49.2Q363.8 -55.7 368.8 -60.5Q373.8 -65.3 380.55 -67.95Q387.3 -70.60000000000001 395.3 -70.60000000000001Q403.3 -70.60000000000001 409.95000000000005 -68.10000000000001Q416.6 -65.60000000000001 421.3 -60.5L416.70000000000005 -55.800000000000004Q412.3 -60.2 407.0 -62.1Q401.70000000000005 -64.0 395.6 -64.0Q389.1 -64.0 383.65000000000003 -61.85Q378.20000000000005 -59.7 374.15000000000003 -55.75Q370.1 -51.800000000000004 367.85 -46.550000000000004Q365.6 -41.300000000000004 365.6 -35.0Q365.6 -28.8 367.85 -23.5Q370.1 -18.2 374.15000000000003 -14.25Q378.20000000000005 -10.3 383.65000000000003 -8.15Q389.1 -6.0 395.5 -6.0Q401.5 -6.0 406.85 -7.800000000000001Q412.20000000000005 -9.600000000000001 416.70000000000005 -13.9L420.90000000000003 -8.3Q415.90000000000003 -3.9000000000000004 409.20000000000005 -1.6500000000000001Q402.5 0.6000000000000001 395.20000000000005 0.6000000000000001ZM420.90000000000003 -8.3 413.8 -9.200000000000001V-35.0H420.90000000000003ZM440.8 0.0V-70.0H467.00000000000006Q480.30000000000007 -70.0 487.95000000000005 -63.650000000000006Q495.6 -57.300000000000004 495.6 -46.0Q495.6 -38.6 492.15000000000003 -33.25Q488.70000000000005 -27.900000000000002 482.30000000000007 -25.050000000000004Q475.90000000000003 -22.200000000000003 467.00000000000006 -22.200000000000003H444.90000000000003L448.20000000000005 -25.6V0.0ZM488.6 0.0 470.6 -25.400000000000002H478.6L496.70000000000005 0.0ZM448.20000000000005 -25.0 444.90000000000003 -28.5H466.8Q477.30000000000007 -28.5 482.75000000000006 -33.1Q488.20000000000005 -37.7 488.20000000000005 -46.0Q488.20000000000005 -54.400000000000006 482.75000000000006 -59.0Q477.30000000000007 -63.6 466.8 -63.6H444.90000000000003L448.20000000000005 -67.10000000000001ZM500.90000000000003 0.0 532.9000000000001 -70.0H540.2L572.2 0.0H564.4000000000001L535.0 -65.7H538.0L508.6 0.0ZM513.5 -18.7 515.7 -24.700000000000003H556.4000000000001L558.6 -18.7ZM582.8000000000001 0.0V-70.0H590.2V0.0ZM612.0000000000001 0.0V-70.0H618.1000000000001L666.4000000000001 -9.200000000000001H663.2000000000002V-70.0H670.5000000000001V0.0H664.4000000000001L616.2000000000002 -60.800000000000004H619.4000000000001V0.0Z"/></symbol></svg>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="/" aria-label="Storygrain Creative home"><svg class="m" aria-hidden="true"><use href="#sg-mark"></use></svg><svg class="w" aria-hidden="true"><use href="#sg-word"></use></svg></a>
+      <span class="mono">Agreement</span>
+    </div>
+    <h1>Client Agreement</h1>
+    <p>Pick your package, read the terms, and sign. Then you'll set up monthly billing.</p>
+    <div class="steps mono"><span>1 Package</span><span>2 Sign</span><span>3 Billing</span></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <form enctype='multipart/form-data' id='agr' method='POST' name='agreement' novalidate data-netlify='true' netlify-honeypot='bot-field'>
+      <input type="hidden" name="form-name" value="agreement">
+      <p class="hide"><label>Leave blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+      <section class="card">
+        <div class="mono label">Your package</div>
+        <div class="pkgs" role="radiogroup" aria-label="Package">
+          <label class="pkg"><input type="radio" name="package" value="Starter"><b>Starter</b><div class="pr">$2,000<small>/mo</small></div><div class="ds">6 short-form videos, 15 photos, 2-hour shoot. You post.</div></label>
+          <label class="pkg"><input type="radio" name="package" value="Standard"><b>Standard</b><div class="pr">$3,500<small>/mo</small></div><div class="ds">10 videos, 30 photos, 4-hour shoot. We post for you.</div></label>
+          <label class="pkg"><input type="radio" name="package" value="Full"><b>Full</b><div class="pr">$6,000<small>/mo</small></div><div class="ds">Videos scoped monthly, ads and reporting. We run it.</div></label>
+        </div>
+        <p class="meta">Every package has a 3-month minimum. Full details at <a href="/packages/" target="_blank" rel="noopener">storygrain.co/packages</a>.</p>
+      </section>
+
+      <section class="card fields">
+        <div class="mono label" style="margin:0">Your business</div>
+        <label class="f">Business legal name
+          <input type="text" name="business" id="business" autocomplete="organization" required>
+        </label>
+        <label class="f"><span>Business address</span>
+          <input type="text" name="address" id="address" autocomplete="street-address" required>
+        </label>
+        <div class="two">
+          <label class="f">Your full name
+            <input type="text" name="name" id="name" autocomplete="name" required>
+          </label>
+          <label class="f"><span>Your title <small>(e.g. Owner)</small></span>
+            <input type="text" name="title" id="title" autocomplete="organization-title" required>
+          </label>
+        </div>
+        <div class="two">
+          <label class="f">Email
+            <input type="email" name="email" id="email" autocomplete="email" inputmode="email" required>
+          </label>
+          <label class="f">Phone
+            <input type="tel" name="phone" id="phone" autocomplete="tel" inputmode="tel" required>
+          </label>
+        </div>
+        <label class="f"><span>First month of service</span>
+          <input type="month" name="start_month" id="start_month" required>
+        </label>
+      </section>
+
+      <section class="card">
+        <div class="mono label">The agreement</div>
+        <div class="terms" id="terms">
+          <p>This agreement is between <b>Storygrain Creative</b> ("Storygrain," "we," "us") and the business named above ("Client," "you"). It starts on the date you sign it.</p>
+
+          <h3>1. Services</h3>
+          <p id="pkgline"><b>Package.</b> We'll provide the package you selected above, as described at storygrain.co/packages on the date you sign. That description is part of this agreement.</p>
+          <p><b>Delivery.</b> Each month's content is planned before the shoot and delivered by the 1st of the following month, as long as you give us what we need on time (see section 3).</p>
+          <p><b>Revisions.</b> Each piece includes one round of revisions. More changes, or new work outside your package, are billed at our add-on rates: $150 per additional short-form video edit, $750 per long-form video edit (2 to 5 minutes), and $200 per hour for additional on-location shoot time. Websites, logos, brand identity, print design, event coverage and brand films are quoted separately before work starts.</p>
+          <p><b>No rollover.</b> Deliverables are monthly. Anything you don't use in a month doesn't carry over, unless the delay was caused by us.</p>
+          <p><b>Not included.</b> Paid ad spend, community management (replying to comments and messages), and SEO and website work are not part of any package.</p>
+
+          <h3>2. Fees and payment</h3>
+          <p><b>Monthly fee.</b> You'll pay your package's monthly fee in advance, billed automatically to the card or bank account you add during checkout. Your first payment is due before your first shoot.</p>
+          <p><b>Missed payments.</b> If a payment fails, we'll let you know. If it isn't resolved within 10 days, we may pause work until it is. Paused months still count toward the minimum term.</p>
+          <p><b>Price changes.</b> We'll give you at least 30 days' written notice before changing your monthly fee. Prices won't change during your first 3 months.</p>
+          <p><b>Taxes.</b> Fees don't include any sales tax that may apply. If tax applies, it will be added to your invoice.</p>
+
+          <h3>3. Working together</h3>
+          <p><b>Shoots.</b> We'll schedule each month's shoot with you in advance. If you need to reschedule, give us at least 48 hours' notice. Shoots cancelled with less notice, or missed, may count as that month's shoot time.</p>
+          <p><b>Approvals.</b> For packages where we post for you, we'll share content for approval before it goes live. If we don't hear back within 3 business days, we may treat the content as approved.</p>
+          <p><b>What you provide.</b> You'll give us timely access to your location, people, products and information, plus admin or partner access to the social and ad accounts we manage for you. You're responsible for the accuracy of facts, claims and offers you give us.</p>
+          <p><b>People on camera.</b> We'll ask anyone who appears on camera to sign our appearance release. You'll help us get releases from your staff and customers who appear.</p>
+
+          <h3>4. Ownership</h3>
+          <p><b>Your files.</b> Once a month is paid, you own every final file we delivered for that month, and you can use it however you like.</p>
+          <p><b>Licensed materials.</b> Music, fonts, stock footage and templates from third parties stay under their own licenses. We'll only use materials licensed for your use, but those licenses may limit use outside the platforms they were made for.</p>
+          <p><b>Portfolio.</b> We may show the work we make for you in our portfolio and marketing. If you'd rather we didn't, tell us in writing and we won't.</p>
+          <p><b>Your accounts.</b> You own your social media and ad accounts. We'll never change ownership or passwords, and when this agreement ends we'll remove our access.</p>
+
+          <h3>5. Ads and results</h3>
+          <p><b>Ad spend.</b> For the Full package, you pay ad spend directly to Meta or the ad platform. Our fee covers managing the ads, not the spend.</p>
+          <p><b>No guarantees.</b> We'll do our best work, but we can't guarantee specific results like views, followers, leads or sales. Platforms change their algorithms and policies, and we're not responsible for platform outages, policy changes or account actions taken by a platform.</p>
+
+          <h3>6. Term and ending</h3>
+          <p><b>Minimum term.</b> This agreement has a 3-month minimum, starting with your first month of service. After that, it continues month to month.</p>
+          <p><b>Ending it.</b> After the minimum term, either of us can end this agreement with 30 days' written notice. Email to hello@storygrain.co counts. You'll pay for work through the end of the notice period, and we'll deliver everything that's been paid for.</p>
+          <p><b>Ending early.</b> Either of us can end this agreement right away if the other seriously breaks it and doesn't fix the problem within 10 days of written notice. If you end the agreement during the minimum term for any other reason, the remaining months of the minimum term are still due.</p>
+          <p><b>Changing packages.</b> You can move to a different package starting with the next month by telling us in writing. Moving up doesn't restart the minimum term.</p>
+
+          <h3>7. Legal</h3>
+          <p><b>Confidentiality.</b> We'll keep your non-public business information private and only use it to do this work. You'll do the same with our pricing, processes and plans.</p>
+          <p><b>Responsibility.</b> Each of us is responsible for claims that come from our own actions. You're responsible for claims related to materials and information you provide us. We're responsible for claims that the original work we create infringes someone else's rights.</p>
+          <p><b>Limit of liability.</b> Neither of us is liable for indirect or lost-profit damages. Our total liability under this agreement is limited to the fees you paid us in the 3 months before the claim.</p>
+          <p><b>Independent business.</b> Storygrain is an independent contractor, not your employee or agent.</p>
+          <p><b>Governing law.</b> This agreement is governed by Nebraska law. Any dispute will be handled in the courts of Douglas County, Nebraska.</p>
+          <p><b>Whole agreement.</b> This agreement and the package description are our full agreement. Changes must be in writing and agreed to by both of us. Email counts.</p>
+          <p><b>Signatures.</b> Electronic signatures on this agreement are as valid as handwritten ones. Storygrain accepts this agreement when it receives your signed copy and first payment.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="sighead"><b>Sign here</b><button type="button" class="clear" id="clear">Clear</button></div>
+        <div class="pad" id="pad">
+          <canvas id="sig" aria-label="Signature box. Draw your signature with your finger, a stylus or a mouse." role="img"></canvas>
+          <span class="x">&times;</span>
+          <div class="line"></div>
+          <div class="hint mono">Sign with your finger, stylus or mouse</div>
+        </div>
+        <div class="meta" id="today"></div>
+        <label class="check" style="margin-top:18px"><input type="checkbox" id="agree"> I've read this agreement and I'm authorized to sign it for the business named above.</label>
+        <div class="err" id="err" role="alert"></div>
+        <button class="go" id="go" type="submit">Sign and continue to billing</button>
+      </section>
+      <input type="hidden" name="monthly_fee" id="monthly_fee">
+      <input type="hidden" name="signed_at" id="signed_at">
+      <input type="hidden" name="agreement_version" value="v1 (Dec 2026)">
+      <input class="hide" type="file" name="signed_agreement" tabindex="-1" aria-hidden="true">
+      <input type="hidden" name="subject" id="subject" value="Signed agreement">
+    </form>
+
+    <section class="card done" id="done" aria-live="polite">
+      <svg class="ok" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M17 29l7 7 15-16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2>Signed. One step left.</h2>
+      <p>A copy of your signed agreement is on its way to your inbox. Next, set up your monthly billing.</p>
+      <a class="go" id="pay" href="#">Set up billing</a>
+      <a class="ghost" id="dl" href="#" download>Download your signed copy</a>
+    </section>
+  </div>
+</main>
+<footer>Storygrain Creative &middot; Omaha, NE &middot; hello@storygrain.co</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+(function(){
+  // Stripe Payment Links, one per package.
+  // TEST MODE links. Swap for the live links when Storygrain goes live (January 2027).
+  var PAY={
+    Starter:'https://buy.stripe.com/test_8x24gBakqgQq8EY5QJebu00',
+    Standard:'https://buy.stripe.com/test_bJedRbakq1VwcVe6UNebu01',
+    Full:'https://buy.stripe.com/test_3cIfZjdwCeIi1cwfrjebu02'
+  };
+  var FEES={Starter:'$2,000/month',Standard:'$3,500/month',Full:'$6,000/month'};
+  var VERSION='v1 (Dec 2026)';
+
+  var form=document.getElementById('agr'),pad=document.getElementById('pad'),cv=document.getElementById('sig'),ctx=cv.getContext('2d');
+  var strokes=[],cur=null,err=document.getElementById('err');
+  var now=new Date();
+  document.getElementById('today').textContent='Date: '+now.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+
+  function pkg(){var r=form.querySelector('input[name=package]:checked');return r?r.value:'';}
+  function setPkgLine(){
+    var p=pkg(),el=document.getElementById('pkgline');
+    el.innerHTML='<b>Package.</b> '+(p?'We\'ll provide the <b>'+p+'</b> package at <b>'+FEES[p]+'</b>':'We\'ll provide the package you selected above')+', as described at storygrain.co/packages on the date you sign. That description is part of this agreement.';
+  }
+  form.querySelectorAll('input[name=package]').forEach(function(r){r.addEventListener('change',setPkgLine);});
+
+  // Prefill from link: /agreement/?package=standard&client=Acme
+  try{
+    var q=new URLSearchParams(location.search),qp=(q.get('package')||'').toLowerCase();
+    form.querySelectorAll('input[name=package]').forEach(function(r){if(r.value.toLowerCase()===qp)r.checked=true;});
+    if(q.get('client'))document.getElementById('business').value=q.get('client');
+  }catch(e){}
+  setPkgLine();
+  // Default start month: next month
+  (function(){var d=new Date(now.getFullYear(),now.getMonth()+1,1);document.getElementById('start_month').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');})();
+
+  function size(){
+    var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;
+    cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);
+    ctx.setTransform(d,0,0,d,0,0);redraw();
+  }
+  function w(pt){return pt.t==='pen'?1.4+pt.p*2.6:2.6;}
+  function drawStroke(s){
+    ctx.strokeStyle='#1C1F1D';ctx.lineCap='round';ctx.lineJoin='round';
+    if(s.length===1){ctx.beginPath();ctx.arc(s[0].x,s[0].y,w(s[0])/2,0,Math.PI*2);ctx.fillStyle='#1C1F1D';ctx.fill();return;}
+    for(var i=1;i<s.length;i++){
+      var a=s[i-1],b=s[i],m0=i>1?{x:(s[i-2].x+a.x)/2,y:(s[i-2].y+a.y)/2}:a,m1={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+      ctx.lineWidth=(w(a)+w(b))/2;ctx.beginPath();ctx.moveTo(m0.x,m0.y);ctx.quadraticCurveTo(a.x,a.y,m1.x,m1.y);ctx.stroke();
+    }
+    var l=s[s.length-1],pm={x:(s[s.length-2].x+l.x)/2,y:(s[s.length-2].y+l.y)/2};
+    ctx.beginPath();ctx.moveTo(pm.x,pm.y);ctx.lineTo(l.x,l.y);ctx.stroke();
+  }
+  function redraw(){
+    var r=cv.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);
+    strokes.forEach(drawStroke);pad.classList.toggle('has',strokes.length>0);
+  }
+  function pt(e){var r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top,p:e.pressure||.5,t:e.pointerType};}
+  cv.addEventListener('pointerdown',function(e){
+    e.preventDefault();cv.setPointerCapture(e.pointerId);cur=[pt(e)];strokes.push(cur);pad.classList.add('has');pad.classList.remove('bad');redraw();
+  });
+  cv.addEventListener('pointermove',function(e){
+    if(!cur)return;e.preventDefault();
+    var evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+    evs.forEach(function(ev){cur.push(pt(ev));});redraw();
+  });
+  function end(){cur=null;}
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  ['touchstart','touchmove'].forEach(function(t){cv.addEventListener(t,function(e){e.preventDefault();},{passive:false});});
+  document.getElementById('clear').addEventListener('click',function(){strokes=[];redraw();});
+  var lastW=0;window.addEventListener('resize',function(){var r=cv.getBoundingClientRect();if(Math.abs(r.width-lastW)>1){lastW=r.width;size();}});
+  size();lastW=cv.getBoundingClientRect().width;
+
+  function sigBlob(cb){
+    var xs=[],ys=[];strokes.forEach(function(s){s.forEach(function(p){xs.push(p.x);ys.push(p.y);});});
+    var pad2=12,minX=Math.min.apply(0,xs)-pad2,minY=Math.min.apply(0,ys)-pad2,maxX=Math.max.apply(0,xs)+pad2,maxY=Math.max.apply(0,ys)+pad2;
+    var sc=2,o=document.createElement('canvas');o.width=Math.ceil((maxX-minX)*sc);o.height=Math.ceil((maxY-minY)*sc);
+    var c=o.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,o.width,o.height);c.setTransform(sc,0,0,sc,-minX*sc,-minY*sc);
+    var keep=ctx;ctx=c;strokes.forEach(drawStroke);ctx=keep;
+    o.toBlob(cb,'image/png');
+  }
+  function logoPNG(){
+    return new Promise(function(res){
+      try{
+        var mk=document.querySelector('#sg-mark path').outerHTML.replace('currentColor','#A9B59B');
+        var wd=document.querySelector('#sg-word path').outerHTML.replace('currentColor','#F1EDE6');
+        var svg='<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="200" viewBox="0 0 680 100">'+
+          '<svg x="0" y="0" width="43.1" height="100" viewBox="30 30 172.4 400">'+mk+'</svg>'+
+          '<svg x="62" y="21" width="600" height="64.7" viewBox="28 28 686 74">'+wd+'</svg></svg>';
+        var img=new Image();
+        img.onload=function(){var c=document.createElement('canvas');c.width=1360;c.height=200;c.getContext('2d').drawImage(img,0,0);res(c.toDataURL('image/png'));};
+        img.onerror=function(){res(null);};
+        img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      }catch(e){res(null);}
+    });
+  }
+  function sigData(){
+    return new Promise(function(res){sigBlob(function(b){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){res({url:r.result,w:i.width,h:i.height});};i.src=r.result;};r.readAsDataURL(b);});});
+  }
+
+  function buildPDF(d){
+    return Promise.all([logoPNG(),sigData()]).then(function(v){
+      var logo=v[0],sig=v[1],J=window.jspdf.jsPDF,doc=new J({unit:'pt',format:'letter'});
+      var L=54,W=504,y,LH=13;
+      function band(){
+        doc.setFillColor(45,58,51);doc.rect(0,0,612,76,'F');
+        if(logo)doc.addImage(logo,'PNG',L,24,190,28);else{doc.setTextColor(241,237,230);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('STORYGRAIN CREATIVE',L,44);}
+        doc.setTextColor(169,181,155);doc.setFont('courier','normal');doc.setFontSize(8.5);doc.setCharSpace(1.2);
+        doc.text('CLIENT AGREEMENT',L+W,42,{align:'right'});doc.setCharSpace(0);
+      }
+      function foot(){
+        doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(120,126,121);
+        doc.text('Signed electronically at storygrain.co/agreement on '+d.stamp+'. Agreement '+VERSION+'.',L,750);
+        doc.text('Storygrain Creative  ·  Omaha, NE  ·  hello@storygrain.co',L,762);
+      }
+      function need(h){if(y+h>730){foot();doc.addPage();band();y=110;}}
+      band();
+      y=118;doc.setTextColor(28,31,29);doc.setFont('helvetica','bold');doc.setFontSize(22);doc.text('Client Agreement',L,y);
+      y+=20;doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.setTextColor(91,98,92);
+      doc.text(d.business+'  ·  '+d.pkg+' package, '+FEES[d.pkg]+'  ·  Signed '+d.dateStr,L,y);
+      y+=14;doc.setDrawColor(217,211,199);doc.line(L,y,L+W,y);y+=22;
+      doc.setTextColor(28,31,29);
+      document.querySelectorAll('#terms > *').forEach(function(el){
+        if(el.tagName==='H3'){
+          need(30);y+=6;doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(91,98,92);doc.setCharSpace(.8);
+          doc.text(el.textContent.toUpperCase(),L,y);doc.setCharSpace(0);doc.setTextColor(28,31,29);y+=16;return;
+        }
+        doc.setFontSize(9.5);
+        var bEl=el.querySelector('b'),full=el.textContent.replace(/\s+/g,' ').trim(),lab='',lw=0;
+        if(bEl&&full.indexOf(bEl.textContent)===0&&bEl.textContent.slice(-1)==='.'){lab=bEl.textContent+' ';full=full.slice(lab.length);doc.setFont('helvetica','bold');lw=doc.getTextWidth(lab);}
+        doc.setFont('helvetica','normal');
+        var first=doc.splitTextToSize(full,W-lw)[0],rest=full.slice(first.length).trim();
+        var lines=[first].concat(rest?doc.splitTextToSize(rest,W):[]);
+        need(lines.length*LH+6);
+        if(lab){doc.setFont('helvetica','bold');doc.text(lab,L,y);doc.setFont('helvetica','normal');}
+        doc.text(first,L+lw,y);
+        if(lines.length>1)doc.text(lines.slice(1),L,y+LH);
+        y+=lines.length*LH+6;
+      });
+      need(260);
+      y+=6;doc.setDrawColor(217,211,199);doc.line(L,y,L+W,y);y+=24;
+      var rows=[['Business',d.business],['Address',d.address],['Signed by',d.name+', '+d.title],['Email',d.email],['Phone',d.phone],['Package',d.pkg+' ('+FEES[d.pkg]+', 3-month minimum)'],['First month',d.start]];
+      rows.forEach(function(r){
+        doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(91,98,92);doc.text(r[0].toUpperCase(),L,y);
+        doc.setFont('helvetica','normal');doc.setFontSize(11);doc.setTextColor(28,31,29);doc.text(doc.splitTextToSize(String(r[1]),W-110)[0],L+110,y);y+=19;
+      });
+      y+=18;
+      var sh=Math.min(70,sig.h*(220/sig.w)),sw=sh*(sig.w/sig.h);
+      doc.addImage(sig.url,'PNG',L,y,sw,sh);y+=sh+6;
+      doc.setDrawColor(28,31,29);doc.line(L,y,L+260,y);doc.line(L+300,y,L+W,y);
+      doc.setFont('helvetica','normal');doc.setFontSize(11);doc.text(d.dateStr,L+300,y-8);
+      y+=14;doc.setFontSize(8.5);doc.setTextColor(91,98,92);doc.setFont('helvetica','bold');
+      doc.text('CLIENT SIGNATURE',L,y);doc.text('DATE',L+300,y);
+      y+=13;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(28,31,29);doc.text(d.name+', '+d.title+', '+d.business,L,y);
+      foot();
+      return doc.output('blob');
+    });
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();err.textContent='';
+    var p=pkg();
+    function bad(msg,id){err.textContent=msg;if(id)document.getElementById(id).focus();}
+    if(!p)return bad('Please choose a package.');
+    var v={};['business','address','name','title','email','phone','start_month'].forEach(function(k){v[k]=document.getElementById(k).value.trim();});
+    if(!v.business)return bad('Please enter your business legal name.','business');
+    if(!v.address)return bad('Please enter your business address.','address');
+    if(!v.name)return bad('Please enter your full name.','name');
+    if(!v.title)return bad('Please enter your title.','title');
+    if(!/^\S+@\S+\.\S+$/.test(v.email))return bad('Please enter a valid email.','email');
+    if(!v.phone)return bad('Please enter a phone number.','phone');
+    if(!v.start_month)return bad('Please choose your first month of service.','start_month');
+    var pts=strokes.reduce(function(n,s){return n+s.length;},0);
+    if(pts<8){pad.classList.add('bad');return bad('Please sign in the box.');}
+    if(!document.getElementById('agree').checked)return bad('Please check the box to agree.');
+    var go=document.getElementById('go');go.disabled=true;go.textContent='Submitting…';
+    var t=new Date(),sm=v.start_month.split('-');
+    var d={business:v.business,address:v.address,name:v.name,title:v.title,email:v.email,phone:v.phone,pkg:p,
+      start:new Date(+sm[0],+sm[1]-1,1).toLocaleDateString('en-US',{year:'numeric',month:'long'}),
+      dateStr:t.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}),
+      stamp:t.toLocaleString('en-US',{dateStyle:'long',timeStyle:'short'})};
+    document.getElementById('monthly_fee').value=FEES[p];
+    document.getElementById('signed_at').value=d.stamp;
+    document.getElementById('subject').value='Signed agreement: '+v.business+' ('+p+')';
+    var slug=v.business.replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase();
+    var fn='storygrain-agreement-'+slug+'.pdf';
+    buildPDF(d).then(function(blob){
+      var fd=new FormData(form);fd.delete('signed_agreement');fd.append('signed_agreement',blob,fn);
+      return fetch('/',{method:'POST',body:fd}).then(function(r){
+        if(!r.ok)throw new Error(r.status);
+        var dl=document.getElementById('dl');dl.href=URL.createObjectURL(blob);dl.download=fn;
+        var pay=PAY[p]+'?prefilled_email='+encodeURIComponent(v.email)+'&client_reference_id='+encodeURIComponent(slug);
+        document.getElementById('pay').href=pay;
+        form.style.display='none';document.getElementById('done').classList.add('on');window.scrollTo({top:0,behavior:'smooth'});
+      });
+    }).catch(function(){
+      err.textContent='Something went wrong. Please check your connection and try again, or email hello@storygrain.co.';
+    }).finally(function(){go.disabled=false;go.textContent='Sign and continue to billing';});
+  });
+})();
+</script>
+</body>
+</html>
