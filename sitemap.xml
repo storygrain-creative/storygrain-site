@@ -3,4 +3,7 @@
   <url><loc>https://storygrain.co/</loc><lastmod>2026-10-28</lastmod><priority>1.0</priority></url>
   <url><loc>https://storygrain.co/check/</loc><lastmod>2026-10-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://storygrain.co/privacy/</loc><lastmod>2026-10-28</lastmod><priority>0.2</priority></url>
+  <url><loc>https://storygrain.co/watch/followers/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://storygrain.co/watch/first-conversation/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://storygrain.co/watch/already-happening/</loc><lastmod>2026-12-04</lastmod><priority>0.6</priority></url>
 </urlset>
