@@ -6,14 +6,14 @@
 // the record of truth and this email is the alert.
 //
 // Signed client agreements also send the client their own copy of the signed
-// PDF with a welcome note. Leads and signed agreements also go into Attio
-// (see ../lib/attio.mjs).
+// PDF with a welcome note. Leads and signed agreements also go into
+// Storygrain HQ (see ../lib/hq.mjs).
 //
 // Setup (once): add RESEND_API_KEY in Netlify > Project configuration >
 // Environment variables. Until that key exists this function does nothing,
 // and Netlify's built-in notification keeps working.
 
-import { toAttio } from '../lib/attio.mjs';
+import { toHQ } from '../lib/hq.mjs';
 
 const TO = 'hello@storygrain.co';
 const FROM = 'Storygrain Forms <forms@storygrain.co>';
@@ -74,7 +74,7 @@ const FORMS = {
     headline: (d) => `${d.business || d.name || 'A client'} signed for ${d.package || 'a package'}.`,
     order: ['business', 'package', 'monthly_fee', 'start_month', 'name', 'title', 'email', 'phone', 'address', 'signed_at', 'agreement_version'],
     long: [],
-    after: () => row('Next', 'They were sent to Stripe to set up billing. Check Stripe for the new subscription, then move the deal to Signed in Attio.'),
+    after: () => row('Next', 'They were sent to Stripe to set up billing. HQ already moved their deal to Signed. Check Stripe for the new subscription, then schedule the kickoff.'),
   },
 };
 
@@ -245,8 +245,8 @@ export const handler = async (event) => {
   let payload;
   try { payload = JSON.parse(event.body).payload; } catch { return { statusCode: 400, body: 'bad payload' }; }
 
-  // New leads and signed agreements go straight into Attio.
-  await toAttio(payload);
+  // New leads and signed agreements go straight into HQ.
+  await toHQ(payload);
 
   const key = process.env.RESEND_API_KEY;
   if (!key) { console.log('RESEND_API_KEY not set; skipping branded email.'); return { statusCode: 200, body: 'skipped' }; }
