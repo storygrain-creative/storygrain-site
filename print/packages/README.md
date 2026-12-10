@@ -1,5 +1,7 @@
 # Storygrain packages one-sheet (print archive)
 
+> **Before the next reprint (noted Dec 10, 2026):** the intro line on this sheet says scripts and shot lists are written ahead "so nothing is improvised." That's no longer how we describe it. In the new version, use the line from the packages page instead: "We plan every shoot with you, from ideas and scripts to shot lists and captions, so shoot day is focused and your time is well spent." Replace storygrain.co/packages/storygrain-packages.pdf at the same time.
+
 This is an archive of the one-page packages sheet as it went to print. Don't change the wording here. Make any new version in a new folder.
 
 ## Files
