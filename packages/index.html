@@ -74,6 +74,15 @@ footer .ct{color:var(--sage);text-align:right;line-height:1.8}
 @media (max-width:900px){.pk{grid-template-columns:1fr}.for{min-height:0}.row{grid-template-columns:1fr}}
 @media (max-width:520px){.inc{grid-template-columns:1fr}footer .ct{text-align:left}}
 @media print{.actions{display:none}}
+.tip{flex:none;width:17px;height:17px;margin:1px 0 0 2px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;display:inline-grid;place-items:center;font:600 .68rem/1 "IBM Plex Mono",ui-monospace,monospace;box-shadow:inset 0 0 0 1.3px currentColor;opacity:.75;transition:opacity .15s,color .15s,background .15s;vertical-align:1px}
+.tip:hover,.tip[aria-expanded=true]{opacity:1;color:var(--forest)}
+.card.hl .tip{color:rgba(241,237,230,.75)} .card.hl .tip:hover,.card.hl .tip[aria-expanded=true]{color:var(--cream)}
+.shoot .tip{margin-left:8px}
+li .tip{margin-left:auto}
+#tipbox{position:fixed;z-index:50;max-width:min(300px,calc(100vw - 24px));padding:12px 14px;border-radius:10px;background:var(--ink);color:var(--cream);font-size:.86rem;line-height:1.45;box-shadow:0 14px 36px -12px rgba(0,0,0,.45);opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;pointer-events:none}
+#tipbox.on{opacity:1;transform:none;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){#tipbox{transition:none}}
+@media print{.tip,#tipbox{display:none}}
 </style>
 </head>
 <body>
@@ -114,5 +123,65 @@ footer .ct{color:var(--sage);text-align:right;line-height:1.8}
     <div class="ct mono">hello@storygrain.co<br>storygrain.co · @storygrain.co<br>Eric Wendt &amp; Austin Asay · Omaha, NE</div>
   </div>
 </footer>
+<script>
+// Hover (or tap) the small "i" next to any bullet for a plain-language explanation.
+(function(){
+  const TIPS = {
+    "2-hour monthly shoot":"Once a month we come to you for two hours and capture everything for the month in one planned session.",
+    "4-hour monthly shoot":"Twice the time on location, which means more variety: more spots, more people and more of your work on camera.",
+    "6 to 8-hour monthly shoot":"A full production day every month, planned around your campaign. Shoots outside the Omaha metro are quoted separately.",
+    "6 short-form videos":"Six finished vertical videos, edited and captioned, ready for Reels, TikTok and Shorts.",
+    "15 edited photos":"Fifteen professionally edited photos for posts, your website or ads.",
+    "Scripts and shot list":"Nothing is improvised. Every video is scripted and every shot is planned before we arrive, so your time on shoot day is well spent.",
+    "Captions for every post":"We write the caption for every piece, in your voice.",
+    "Suggested post dates":"A simple schedule of what to post and when, so your content is spread through the month.",
+    "Delivered ready to post":"Everything lands in a shared folder by the 1st. Open it and post.",
+    "10 short-form videos":"Ten finished vertical videos, enough to keep your feed active a few times a week.",
+    "30 edited photos":"Thirty professionally edited photos for posts, your website or ads.",
+    "Everything in Starter":"Scripts and shot list, captions for every post and suggested post dates.",
+    "Monthly content calendar":"A calendar showing exactly what goes out and when. You approve it, and we handle the rest.",
+    "Monthly planning call":"Once a month we talk through what's coming up, like promotions, events or a new service, so your content matches what's happening in your business.",
+    "Scheduled and published to Instagram and Facebook":"We post it for you, so you don't have to touch it. Replying to comments and messages isn't included.",
+    "Videos scoped to your monthly plan":"Instead of a fixed count, we plan the videos with you each month. One month might be lots of quick clips, another fewer, bigger pieces like a customer story.",
+    "Full photo library":"Every usable photo from the shoot, edited. Not just a handful.",
+    "Everything in Standard":"Your monthly content calendar, a monthly planning call, and posting to Instagram and Facebook for you.",
+    "Quarterly campaign planning":"Every three months we pick one or two big pushes together, each with a clear goal, the content to support it and the ads behind it.",
+    "Meta and Instagram ad management":"We run your Facebook and Instagram ads using the content we shoot for you: setup, targeting, weekly adjustments and reporting. Your ad budget is separate and billed by Meta directly to you. We recommend about $1,000 a month. Larger budgets may include a management fee, which we'll walk you through.",
+    "Monthly performance review":"Once a month we show you what worked, what turned into calls or quote requests, and what we're changing next month because of it.",
+    "Ongoing communications counsel":"Between shoots, text or email us with any marketing or communications question, like wording an announcement or responding to a review, and we'll help you think it through.",
+    "Delivery by the 1st of the month":"Everything for the month is delivered by the 1st, so you always know when it's coming.",
+    "One revision round per piece":"Each piece gets a round of changes. Scripts are approved before we shoot, so big changes are rare.",
+    "You own every file":"Everything we make is yours to keep and use anywhere, even if we stop working together.",
+    "Fixed deliverables, no guessing":"You know exactly what you're getting each month before we start.",
+    "Three-month initial commitment":"Consistent content takes a couple of months to build momentum, so we start with three months to give it a real shot.",
+    "Content planned before the shoot":"We plan every piece ahead of time, so shoot day is focused and efficient."
+  };
+  const norm = (t) => t.replace(/ /g, ' ').replace(/\s+/g, ' ').trim();
+  const box = document.createElement('div'); box.id = 'tipbox'; box.setAttribute('role', 'tooltip'); document.body.appendChild(box);
+  let open = null, n = 0;
+  const place = (btn) => {
+    const r = btn.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+    let x = Math.min(Math.max(12, r.right - w), innerWidth - w - 12), y = r.bottom + 8;
+    if (y + h > innerHeight - 12) y = r.top - h - 8;
+    box.style.left = x + 'px'; box.style.top = Math.max(12, y) + 'px';
+  };
+  const show = (btn) => { if (open && open !== btn) open.setAttribute('aria-expanded', 'false'); open = btn; box.textContent = btn.dataset.tip; btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-describedby', 'tipbox'); box.classList.add('on'); place(btn); };
+  const hide = () => { if (!open) return; open.setAttribute('aria-expanded', 'false'); open.removeAttribute('aria-describedby'); open = null; box.classList.remove('on'); };
+  const hover = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  document.querySelectorAll('.pk li > span:last-child, .inc li > span:last-child, .shoot').forEach((el) => {
+    const label = norm(el.textContent), tip = TIPS[label]; if (!tip) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'tip'; b.textContent = 'i';
+    b.dataset.tip = tip; b.setAttribute('aria-label', 'What "' + label + '" means'); b.setAttribute('aria-expanded', 'false'); b.id = 'tip' + (++n);
+    (el.classList.contains('shoot') ? el : el.parentElement).appendChild(b);
+    b.addEventListener('click', (e) => { e.stopPropagation(); if (hover) { show(b); return; } open === b ? hide() : show(b); });
+    if (hover) { b.addEventListener('mouseenter', () => show(b)); b.addEventListener('mouseleave', hide); }
+    b.addEventListener('focus', () => { if (b.matches(':focus-visible')) show(b); }); b.addEventListener('blur', () => { if (open === b && !b.matches(':hover')) hide(); });
+  });
+  document.addEventListener('click', (e) => { if (!box.contains(e.target)) hide(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
+  addEventListener('scroll', () => open && place(open), { passive: true });
+  addEventListener('resize', () => open && place(open));
+})();
+</script>
 </body>
 </html>
