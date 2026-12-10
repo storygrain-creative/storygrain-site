@@ -375,7 +375,7 @@ function showResults(){
       p:(rarely?'You are posting '+label('freq',A.freq).toLowerCase()+'. ':'')+'Fresh Reels and short videos every month keep you visible without anyone on your team filming.',core:1});
   if(has('help','plan')||has('pain','ideas')||has('pain','results')||has('goals','leads'))
     core.push({ic:'plan',tag:'Strategy',t:'A content plan with a goal behind it',
-      p:'Scripts, shot lists and captions written before the shoot, built around '+(A.goals&&A.goals.length?label('goals',A.goals[0]).toLowerCase():'your goals')+'. Every post has a reason to exist.',core:1});
+      p:'Ideas, shot lists, captions and scripts when needed, planned before the shoot and built around '+(A.goals&&A.goals.length?label('goals',A.goals[0]).toLowerCase():'your goals')+'. Every post has a reason to exist.',core:1});
   if(lowAssets||has('pain','amateur'))
     core.push({ic:'photo',tag:'Photo',t:'A real photo library of your business',
       p:'Your people, your place and your work, shot professionally so your feed, site and ads stop relying on '+(A.assets==='phone'?'phone pictures':A.assets==='old'?'dated images':'stock or nothing')+'.'});
