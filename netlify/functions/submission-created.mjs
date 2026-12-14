@@ -216,7 +216,7 @@ export function renderClient(payload) {
 
   const html = shell(subject, `Your signed ${d.package || ''} agreement is attached.`, 'Welcome', `<tr><td style="padding:32px 32px 8px">
 <h1 style="margin:0;font:800 28px/1.2 ${SANS};letter-spacing:-.01em;color:${C.forest}">Welcome to Storygrain, ${esc(first)}.</h1>
-<p style="margin:14px 0 0;font:400 16px/1.6 ${SANS};color:${C.ink}">Thanks for trusting us with ${esc(d.business || 'your business')}'s story. Your signed agreement for the <b>${esc(d.package || '')}</b> package is attached for your records.</p>
+<p style="margin:14px 0 0;font:400 16px/1.6 ${SANS};color:${C.ink}">Thanks for trusting us with ${d.business ? esc(/s$/i.test(d.business.trim()) ? d.business.trim() + "'" : d.business.trim() + "'s") : 'your business\'s'} story. Your signed agreement for the <b>${esc(d.package || '')}</b> package is attached for your records.</p>
 </td></tr>
 <tr><td style="padding:20px 32px 8px">
 <div style="font:500 11px/1.5 ${MONO};letter-spacing:.08em;text-transform:uppercase;color:${C.muted};padding-bottom:6px">What happens next</div>
