@@ -404,8 +404,10 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px
     var fn='storygrain-agreement-'+slug+'.pdf';
     buildPDF(d).then(function(blob){
       var fd=new FormData(form);fd.delete('signed_agreement');fd.append('signed_agreement',blob,fn);
-      return fetch('/',{method:'POST',body:fd}).then(function(r){
+      var preview=/github\.io$/.test(location.hostname);
+      return (preview?Promise.resolve({ok:true}):fetch('/',{method:'POST',body:fd})).then(function(r){
         if(!r.ok)throw new Error(r.status);
+        if(preview)document.querySelector('#done p').insertAdjacentHTML('afterend','<p style="font-size:.85rem;opacity:.75">Preview only: nothing was submitted or emailed.</p>');
         var dl=document.getElementById('dl');dl.href=URL.createObjectURL(blob);dl.download=fn;
         form.style.display='none';document.getElementById('done').classList.add('on');window.scrollTo({top:0,behavior:'smooth'});
       });
