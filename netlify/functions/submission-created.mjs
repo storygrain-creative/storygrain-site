@@ -209,7 +209,7 @@ export function renderClient(payload) {
   const steps = [
     ['Your client portal', `We'll email you a link to your Storygrain client portal. That's where you'll pay your first invoice (bank transfer or card) before your first shoot. After that, billing is automatic.`],
     ['We plan your first month', `We'll reach out from hello@storygrain.co to schedule a kickoff and your first shoot${start ? ` for ${esc(start)}` : ''}.`],
-    ['Content arrives', `Your content is planned before the shoot and delivered by the 1st of the month.`],
+    ['Content arrives', `Content arrives as it's ready, starting a week or two after your first shoot. Everything for the month is in by the 1st of the next month.`],
   ];
   const stepRows = steps.map(([h, p], i) => `<tr><td style="padding:14px 0;border-top:1px solid ${C.line};vertical-align:top;width:40px;font:800 20px/1.2 ${SANS};color:${C.sage}">${i + 1}</td>
 <td style="padding:14px 0;border-top:1px solid ${C.line};vertical-align:top"><div style="font:600 16px/1.4 ${SANS};color:${C.ink}">${esc(h)}</div><div style="font:400 15px/1.55 ${SANS};color:${C.muted};margin-top:2px">${p}</div></td></tr>`).join('');
