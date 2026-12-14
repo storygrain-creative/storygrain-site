@@ -93,7 +93,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px
       <span class="mono">Agreement</span>
     </div>
     <h1>Client Agreement</h1>
-    <p>Here's your agreement for Stahla Services. Read the terms and sign. We'll send your first invoice in January.</p>
+    <p>Here's your agreement for Stahla Services. Read the terms and sign. We'll set you up in your client portal next.</p>
     <div class="steps mono"><span>1 Review</span><span>2 Sign</span></div>
   </div>
 </header>
@@ -155,7 +155,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px
           <p><b>Not included.</b> Paid ad spend, community management, and SEO and website work are not part of any package. Even when we post for you, replying to comments, messages and reviews on your accounts stays with you.</p>
 
           <h3>2. Fees and payment</h3>
-          <p><b>Monthly fee.</b> You'll pay your package's monthly fee in advance. We'll email your first invoice in January 2027, and it's due before your first shoot. After that, your fee is charged automatically each month to the bank account or card you choose when you pay it.</p>
+          <p><b>Monthly fee.</b> You'll pay your package's monthly fee in advance. We'll send your first invoice through your client portal in January 2027, and it's due before your first shoot. After that, your fee is charged automatically each month to the bank account or card you used.</p>
           <p><b>Missed payments.</b> If a payment fails, we'll let you know. If it isn't resolved within 10 days, we may pause work until it is.</p>
           <p><b>Price changes.</b> We'll give you at least 30 days' written notice before changing your monthly fee. Prices won't change during your first 3 months.</p>
           <p><b>Taxes.</b> Fees don't include any sales tax that may apply. If tax applies, it will be added to your invoice.</p>
@@ -210,7 +210,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px
       <input type="hidden" name="monthly_fee" id="monthly_fee">
       <input type="hidden" name="signed_at" id="signed_at">
       <input type="hidden" name="agreement_version" value="v1 (Dec 2026), Stahla month-to-month">
-      <input type="hidden" name="billing" value="invoice">
+      <input type="hidden" name="billing" value="portal">
       <input class="hide" type="file" name="signed_agreement" tabindex="-1" aria-hidden="true">
       <input type="hidden" name="subject" id="subject" value="Signed agreement">
     </form>
@@ -218,8 +218,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px
     <section class="card done" id="done" aria-live="polite">
       <svg class="ok" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M17 29l7 7 15-16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <h2>Signed. Welcome to Storygrain.</h2>
-      <p>A copy of your signed agreement is on its way to your inbox. We'll email your first invoice in January and reach out to schedule your kickoff.</p>
-      <a class="go hide" id="pay" href="#">Set up billing</a>
+      <p>A copy of your signed agreement is on its way to your inbox. Next, we'll email you a link to your client portal, where you'll pay your first invoice in January.</p>
       <a class="ghost" id="dl" href="#" download>Download your signed copy</a>
     </section>
   </div>
@@ -229,13 +228,6 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px
 
 <script>
 (function(){
-  // Stripe Payment Links, one per package.
-  // TEST MODE links. Swap for the live links when Storygrain goes live (January 2027).
-  var PAY={
-    Starter:'https://buy.stripe.com/test_8x24gBakqgQq8EY5QJebu00',
-    Standard:'https://buy.stripe.com/test_bJedRbakq1VwcVe6UNebu01',
-    Full:'https://buy.stripe.com/test_3cIfZjdwCeIi1cwfrjebu02'
-  };
   var FEES={Starter:'$2,000/month',Standard:'$3,500/month',Full:'$6,000/month'};
   var VERSION='v1 (Dec 2026), Stahla month-to-month';
 
@@ -415,8 +407,6 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px
       return fetch('/',{method:'POST',body:fd}).then(function(r){
         if(!r.ok)throw new Error(r.status);
         var dl=document.getElementById('dl');dl.href=URL.createObjectURL(blob);dl.download=fn;
-        var pay=PAY[p]+'?prefilled_email='+encodeURIComponent(v.email)+'&client_reference_id='+encodeURIComponent(slug);
-        document.getElementById('pay').href=pay;
         form.style.display='none';document.getElementById('done').classList.add('on');window.scrollTo({top:0,behavior:'smooth'});
       });
     }).catch(function(){

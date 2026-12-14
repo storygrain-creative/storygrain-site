@@ -74,9 +74,7 @@ const FORMS = {
     headline: (d) => `${d.business || d.name || 'A client'} signed for ${d.package || 'a package'}.`,
     order: ['business', 'package', 'monthly_fee', 'start_month', 'name', 'title', 'email', 'phone', 'address', 'signed_at', 'agreement_version'],
     long: [],
-    after: (d) => row('Next', d.billing === 'invoice'
-      ? 'No billing step on their agreement: we send their first invoice. HQ already moved their deal to Signed. Set up their plan and billing in HQ, then schedule the kickoff.'
-      : 'They were sent to Stripe to set up billing. HQ already moved their deal to Signed. Check Stripe for the new subscription, then schedule the kickoff.'),
+    after: () => row('Next', 'HQ moved their deal to Signed. Set up their client portal in HQ (plan, login and billing), then schedule the kickoff.'),
   },
 };
 
@@ -209,9 +207,7 @@ export function renderClient(payload) {
   const start = /^\d{4}-\d{2}$/.test(d.start_month || '') ? monthName(d.start_month) : '';
   const subject = `Welcome to Storygrain: your signed agreement`;
   const steps = [
-    d.billing === 'invoice'
-      ? ['Your first invoice', `We'll email your first invoice${start ? ` before ${esc(start)}` : ''}. It's due before your first shoot, and after that your monthly fee is charged automatically.`]
-      : ['Set up billing', `If you haven't yet, finish setting up your monthly billing. It only takes a minute, and your first payment is due before your first shoot.`],
+    ['Your client portal', `We'll email you a link to your Storygrain client portal. That's where you'll pay your first invoice (bank transfer or card) before your first shoot. After that, billing is automatic.`],
     ['We plan your first month', `We'll reach out from hello@storygrain.co to schedule a kickoff and your first shoot${start ? ` for ${esc(start)}` : ''}.`],
     ['Content arrives', `Your content is planned before the shoot and delivered by the 1st of the month.`],
   ];
