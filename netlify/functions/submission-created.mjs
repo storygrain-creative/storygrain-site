@@ -29,7 +29,7 @@ const SANS = "'Schibsted Grotesk','Helvetica Neue',Helvetica,Arial,sans-serif";
 const MONO = "'IBM Plex Mono',Menlo,Consolas,'Courier New',monospace";
 
 // Fields that are plumbing, not content.
-const SKIP = new Set(['form-name', 'bot-field', 'company-url', 'website-url', 'subject', 'results', 'ip', 'user_agent', 'referrer']);
+const SKIP = new Set(['form-name', 'bot-field', 'company-url', 'website-url', 'subject', 'results', 'ip', 'user_agent', 'referrer', 'billing']);
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nl = (s) => esc(s).replace(/\r?\n/g, '<br>');
@@ -74,7 +74,9 @@ const FORMS = {
     headline: (d) => `${d.business || d.name || 'A client'} signed for ${d.package || 'a package'}.`,
     order: ['business', 'package', 'monthly_fee', 'start_month', 'name', 'title', 'email', 'phone', 'address', 'signed_at', 'agreement_version'],
     long: [],
-    after: () => row('Next', 'They were sent to Stripe to set up billing. HQ already moved their deal to Signed. Check Stripe for the new subscription, then schedule the kickoff.'),
+    after: (d) => row('Next', d.billing === 'invoice'
+      ? 'No billing step on their agreement: we send their first invoice. HQ already moved their deal to Signed. Set up their plan and billing in HQ, then schedule the kickoff.'
+      : 'They were sent to Stripe to set up billing. HQ already moved their deal to Signed. Check Stripe for the new subscription, then schedule the kickoff.'),
   },
 };
 
@@ -193,9 +195,10 @@ Every entry is also saved in <a href="${DASH}" style="color:${C.forest}">Netlify
   return { subject, html, text, replyTo: d.email || undefined, attachments: attachmentsOf(d) };
 }
 
-// Uploaded files (signed PDFs) ride along as real attachments.
+// Uploaded files (signed PDFs) ride along as real attachments. Only the upload fields:
+// other links in the form data (like the page it was sent from) are not files.
 function attachmentsOf(d) {
-  return Object.values(d).map(fileUrl).filter(Boolean)
+  return Object.keys(FILE_LABELS).map((k) => fileUrl(d[k])).filter(Boolean)
     .map((url) => ({ path: url, filename: decodeURIComponent(url.split('/').pop().split('?')[0]) || 'attachment' }));
 }
 
@@ -206,7 +209,9 @@ export function renderClient(payload) {
   const start = /^\d{4}-\d{2}$/.test(d.start_month || '') ? monthName(d.start_month) : '';
   const subject = `Welcome to Storygrain: your signed agreement`;
   const steps = [
-    ['Set up billing', `If you haven't yet, finish setting up your monthly billing. It only takes a minute, and your first payment is due before your first shoot.`],
+    d.billing === 'invoice'
+      ? ['Your first invoice', `We'll email your first invoice${start ? ` before ${esc(start)}` : ''}. It's due before your first shoot, and after that your monthly fee is charged automatically.`]
+      : ['Set up billing', `If you haven't yet, finish setting up your monthly billing. It only takes a minute, and your first payment is due before your first shoot.`],
     ['We plan your first month', `We'll reach out from hello@storygrain.co to schedule a kickoff and your first shoot${start ? ` for ${esc(start)}` : ''}.`],
     ['Content arrives', `Your content is planned before the shoot and delivered by the 1st of the month.`],
   ];
