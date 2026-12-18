@@ -207,7 +207,7 @@ export function renderClient(payload) {
   const start = /^\d{4}-\d{2}$/.test(d.start_month || '') ? monthName(d.start_month) : '';
   const subject = `Welcome to Storygrain: your signed agreement`;
   const steps = [
-    ['Your client portal', `We'll email you a link to your Storygrain client portal. That's where you'll pay your first invoice (bank transfer or card) before your first shoot. After that, billing is automatic.`],
+    ['Your client portal', `We'll email you a link to your Storygrain client portal. That's where you'll pay your first invoice before your first shoot. Bank transfer is preferred, and card works too. After that, billing is automatic.`],
     ['We plan your first month', `We'll reach out from hello@storygrain.co to schedule a kickoff and your first shoot${start ? ` for ${esc(start)}` : ''}.`],
     ['Content arrives', `Content arrives as it's ready, starting a week or two after your first shoot. Everything for the month is in by the 1st of the next month.`],
   ];
