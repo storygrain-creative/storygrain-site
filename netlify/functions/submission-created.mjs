@@ -74,7 +74,7 @@ const FORMS = {
     headline: (d) => `${d.business || d.name || 'A client'} signed for ${d.package || 'a package'}.`,
     order: ['business', 'package', 'monthly_fee', 'start_month', 'name', 'title', 'email', 'phone', 'address', 'signed_at', 'agreement_version'],
     long: [],
-    after: () => row('Next', 'HQ moved their deal to Signed. Set up their client portal in HQ (plan, login and billing), then schedule the kickoff.'),
+    after: () => row('Next', 'HQ moved their deal to Signed. Set up their client portal in HQ (plan, login and billing), then schedule their first planning meeting (up to 90 minutes).'),
   },
 };
 
@@ -208,7 +208,7 @@ export function renderClient(payload) {
   const subject = `Welcome to Storygrain: your signed agreement`;
   const steps = [
     ['Your client portal', `We'll email you a link to your Storygrain client portal. That's where you'll pay your first invoice before your first shoot. Bank transfer is preferred, and card works too. After that, billing is automatic.`],
-    ['We plan your first month', `We'll reach out from hello@storygrain.co to schedule a kickoff and your first shoot${start ? ` for ${esc(start)}` : ''}.`],
+    ['We plan your first month', `We'll reach out from hello@storygrain.co to schedule your first planning meeting and your first shoot${start ? ` for ${esc(start)}` : ''}. Plan on up to 90 minutes for that first meeting: it's where we learn your business, set goals and map out your first month of content.`],
     ['Content arrives', `Content arrives as it's ready, starting a week or two after your first shoot. Everything for the month is in by the 1st of the next month.`],
   ];
   const stepRows = steps.map(([h, p], i) => `<tr><td style="padding:14px 0;border-top:1px solid ${C.line};vertical-align:top;width:40px;font:800 20px/1.2 ${SANS};color:${C.sage}">${i + 1}</td>

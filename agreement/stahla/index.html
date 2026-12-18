@@ -316,9 +316,17 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px
     return new Promise(function(res){sigBlob(function(b){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){res({url:r.result,w:i.width,h:i.height});};i.src=r.result;};r.readAsDataURL(b);});});
   }
 
+  // Storygrain's countersignatures. Drop a PNG in /agreement/ (sig-eric.png, sig-austin.png) and it's used;
+  // until a signature image exists, the name is set in script type instead.
+  var TEAM_SIGS=[['Eric Wendt','Co-Founder','/agreement/sig-eric.png'],['Austin Asay','Co-Founder','/agreement/sig-austin.png']];
+  function teamSigs(){
+    return Promise.all(TEAM_SIGS.map(function(t){
+      return fetch(t[2]).then(function(r){if(!r.ok)throw 0;return r.blob();}).then(function(b){return new Promise(function(res){var fr=new FileReader();fr.onload=function(){var i=new Image();i.onload=function(){res({url:fr.result,w:i.width,h:i.height});};i.onerror=function(){res(null);};i.src=fr.result;};fr.readAsDataURL(b);});}).catch(function(){return null;});
+    }));
+  }
   function buildPDF(d){
-    return Promise.all([logoPNG(),sigData()]).then(function(v){
-      var logo=v[0],sig=v[1],J=window.jspdf.jsPDF,doc=new J({unit:'pt',format:'letter'});
+    return Promise.all([logoPNG(),sigData(),teamSigs()]).then(function(v){
+      var logo=v[0],sig=v[1],team=v[2],J=window.jspdf.jsPDF,doc=new J({unit:'pt',format:'letter'});
       var L=54,W=504,y,LH=13;
       function band(){
         doc.setFillColor(45,58,51);doc.rect(0,0,612,76,'F');
@@ -370,6 +378,18 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px
       y+=14;doc.setFontSize(8.5);doc.setTextColor(91,98,92);doc.setFont('helvetica','bold');
       doc.text('CLIENT SIGNATURE',L,y);doc.text('DATE',L+300,y);
       y+=13;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(28,31,29);doc.text(d.name+', '+d.title+', '+d.business,L,y);
+      // Storygrain signs too: both co-founders, dated the same day.
+      if(y>600){foot();doc.addPage();band();y=110;}else y+=34;
+      doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(91,98,92);doc.setCharSpace(1);doc.text('STORYGRAIN CREATIVE',L,y);doc.setCharSpace(0);
+      var top=y+8,col=[L,L+W/2+12],cw=W/2-12;
+      TEAM_SIGS.forEach(function(t,i){
+        var x=col[i],im=team[i],yy=top;
+        if(im){var h2=Math.min(46,im.h*(170/im.w)),w2=h2*(im.w/im.h);doc.addImage(im.url,'PNG',x,yy+46-h2,w2,h2);}
+        else{doc.setFont('times','italic');doc.setFontSize(24);doc.setTextColor(28,31,29);doc.text(t[0],x+2,yy+40);}
+        yy+=52;doc.setDrawColor(28,31,29);doc.line(x,yy,x+cw,yy);
+        yy+=13;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(28,31,29);doc.text(t[0]+', '+t[1],x,yy);
+        yy+=13;doc.setTextColor(91,98,92);doc.text(d.dateStr,x,yy);
+      });
       foot();
       return doc.output('blob');
     });

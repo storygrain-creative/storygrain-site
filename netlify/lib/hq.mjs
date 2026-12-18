@@ -2,7 +2,7 @@
 //
 //  contact        -> company + person, a Lead deal (or their existing one), note with the message, task for tomorrow
 //  content-check  -> same, with their answers as the note
-//  agreement      -> their deal moves to Signed with package and value, note with the signed PDF, kickoff task
+//  agreement      -> their deal moves to Signed with package and value, note with the signed PDF, first planning meeting task
 //
 // HQ only receives what Netlify has already spam-checked. A CRM hiccup never
 // blocks the email alert.
