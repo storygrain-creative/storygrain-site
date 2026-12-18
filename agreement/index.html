@@ -183,7 +183,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px
           <p><b>Minimum term.</b> This agreement has a 3-month minimum, starting with your first month of service. After that, it continues month to month.</p>
           <p><b>Ending it.</b> After the minimum term, either of us can end this agreement with 30 days' written notice. Email to hello@storygrain.co counts. You'll pay for work through the end of the notice period, and we'll deliver everything that's been paid for.</p>
           <p><b>Ending early.</b> Either of us can end this agreement if the other seriously breaks it and doesn't fix the problem within 10 days of written notice. A serious breach includes not paying, not providing what section 3 asks for so the work can't move forward, or either of us repeatedly not doing what this agreement requires. We can end it right away, without the 10 days, if a payment is more than 15 days late or if you ask us to create content that's illegal, misleading or infringes someone else's rights. If you end the agreement during the minimum term for any other reason, the remaining months of the minimum term are still due.</p>
-          <p><b>Changing packages.</b> You can move to a different package starting with the next month by telling us in writing. Moving up doesn't restart the minimum term.</p>
+          <p><b>Changing packages.</b> You can move to a different package starting with the next month by telling us in writing. Moving up doesn't restart the minimum term. Moving to a smaller package takes effect after the minimum term.</p>
 
           <h3>7. Legal</h3>
           <p><b>Confidentiality.</b> We'll keep your non-public business information private and only use it to do this work. You'll do the same with our pricing, processes and plans.</p>
@@ -211,7 +211,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px
       </section>
       <input type="hidden" name="monthly_fee" id="monthly_fee">
       <input type="hidden" name="signed_at" id="signed_at">
-      <input type="hidden" name="agreement_version" value="v1 (Dec 2026)">
+      <input type="hidden" name="agreement_version" value="v2 (Dec 2026)">
       <input type="hidden" name="billing" value="portal">
       <input class="hide" type="file" name="signed_agreement" tabindex="-1" aria-hidden="true">
       <input type="hidden" name="subject" id="subject" value="Signed agreement">
@@ -231,7 +231,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px
 <script>
 (function(){
   var FEES={Starter:'$2,000/month',Standard:'$3,500/month',Full:'$6,000/month'};
-  var VERSION='v1 (Dec 2026)';
+  var VERSION='v2 (Dec 2026)';
 
   var form=document.getElementById('agr'),pad=document.getElementById('pad'),cv=document.getElementById('sig'),ctx=cv.getContext('2d');
   var strokes=[],cur=null,err=document.getElementById('err');
