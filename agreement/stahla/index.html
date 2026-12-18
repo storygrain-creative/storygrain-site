@@ -339,7 +339,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px
         doc.text('Signed electronically at storygrain.co/agreement on '+d.stamp+'. Agreement '+VERSION+'.',L,750);
         doc.text('Storygrain Creative  ·  Omaha, NE  ·  hello@storygrain.co',L,762);
       }
-      function need(h){if(y+h>730){foot();doc.addPage();band();y=110;}}
+      function need(h){if(y+h>730){foot();doc.addPage();band();doc.setTextColor(28,31,29);doc.setFont('helvetica','normal');y=110;}}
       band();
       y=118;doc.setTextColor(28,31,29);doc.setFont('helvetica','bold');doc.setFontSize(22);doc.text('Client Agreement',L,y);
       y+=20;doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.setTextColor(91,98,92);
@@ -379,7 +379,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px
       doc.text('CLIENT SIGNATURE',L,y);doc.text('DATE',L+300,y);
       y+=13;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(28,31,29);doc.text(d.name+', '+d.title+', '+d.business,L,y);
       // Storygrain signs too: both co-founders, dated the same day.
-      if(y>600){foot();doc.addPage();band();y=110;}else y+=34;
+      y+=28;if(y+88>740){foot();doc.addPage();band();y=118;}
       doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(91,98,92);doc.setCharSpace(1);doc.text('STORYGRAIN CREATIVE',L,y);doc.setCharSpace(0);
       var top=y+8,col=[L,L+W/2+12],cw=W/2-12;
       TEAM_SIGS.forEach(function(t,i){
