@@ -55,6 +55,10 @@ main .wrap{padding-block:28px 64px}
 label.f{display:grid;gap:6px;font-weight:600;font-size:.92rem}
 label.f small{font-weight:400;color:var(--muted)}
 input[type=text],input[type=email],input[type=tel],input[type=month]{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:16px;color:var(--ink)}
+/* iPhone Safari gives date fields a fixed width and centered text; keep the month picker in line with the other fields */
+input[type=month]{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;max-width:100%;min-width:0;text-align:left}
+input[type=month]::-webkit-date-and-time-value{text-align:left}
+
 input:focus{outline:2px solid var(--forest);outline-offset:1px;border-color:var(--forest)}
 .check{display:flex;gap:12px;align-items:flex-start;font-size:.95rem;cursor:pointer}
 .check input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--forest)}
