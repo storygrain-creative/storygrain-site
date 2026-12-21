@@ -1,6 +1,6 @@
 # Storygrain packages one-sheet (print archive)
 
-> **Before the next reprint (noted Dec 10, 2026):** the intro line on this sheet says scripts and shot lists are written ahead "so nothing is improvised." That's no longer how we describe it. In the new version, use the line from the packages page instead: "We plan every shoot with you, from ideas and scripts to shot lists and captions, so shoot day is focused and your time is well spent." Replace storygrain.co/packages/storygrain-packages.pdf at the same time.
+> **Updated Dec 21, 2026:** delivery now reads "Delivery within a month of planning" (to match the client agreement's one-month cycles), and the intro uses the packages page line instead of "so nothing is improvised." Use these files for the next reprint; copies printed before this still say "by the 1st."
 
 This is an archive of the one-page packages sheet as it went to print. Don't change the wording here. Make any new version in a new folder.
 
@@ -107,7 +107,7 @@ Line breaks inside the boxes are layout only. The one forced break is marked `‚è
 - Ongoing communications counsel
 
 **Every partnership includes** (two columns, read left to right)
-- Delivery by the 1st of the month
+- Delivery within a month of planning
 - One revision round per piece
 - You own every file
 - Fixed deliverables, no guessing

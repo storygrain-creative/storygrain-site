@@ -70,7 +70,7 @@ footer .ct{{text-align:right;font-size:9px;color:#A9B59B;line-height:1.7}}
 <div class="brand"><svg class="m"><use href="#sg-mark"/></svg><svg class="w"><use href="#sg-word"/></svg></div>
 <span class="tag mono">Monthly Content Partnerships</span>
 <h1>The marketing team for businesses that don't have one.</h1>
-<p>Every month we plan, shoot and deliver finished video, photo and social content. Scripts, shot lists and captions are written before we pick up a camera, so nothing is improvised.</p>
+<p>Every month we plan, shoot and deliver finished video, photo and social content. We plan every shoot with you, from ideas and scripts to shot lists and captions, so shoot day is focused and your time is well spent.</p>
 </header>
 <main>
 <p class="label mono">Choose your level</p>
@@ -86,7 +86,7 @@ footer .ct{{text-align:right;font-size:9px;color:#A9B59B;line-height:1.7}}
 <ul>{li(["Videos scoped to your monthly plan","Full photo library","Quarterly campaign planning","Scheduling and publishing","Meta and Instagram ad management","Ongoing communications counsel","Monthly performance review"])}</ul></div>
 </div>
 <div class="row">
-<div class="box"><h3>Every partnership includes</h3><ul class="inc">{li(["Content planned before the shoot","Delivery by the 1st of the month","One revision round per piece","You own every file","Three-month initial commitment","Fixed deliverables, no guessing"])}</ul></div>
+<div class="box"><h3>Every partnership includes</h3><ul class="inc">{li(["Content planned before the shoot","Delivery within a month of planning","One revision round per piece","You own every file","Three-month initial commitment","Fixed deliverables, no guessing"])}</ul></div>
 <div class="box"><h3>Add-ons</h3><div class="adds"><div><span>Additional short-form video</span><b>$150</b></div><div><span>Long-form video (2 to 5 min)</span><b>$750</b></div><div><span>Additional shoot day</span><b>$1,200</b></div></div></div>
 </div>
 <div class="proj"><b>Quoted per project</b><span>Websites, logos and brand identity, print design, event coverage and brand films.</span></div>
@@ -134,7 +134,7 @@ s = rep(s, '<div><span>Additional short-form video</span><b>$150</b></div><div><
 m = re.search(r'<ul class="inc">(.*?)</ul>', s, re.S)
 items = re.findall(r'<li>.*?</li>', m.group(1), re.S)
 def find(t): return [i for i in items if t in i][0]
-order = ['Delivery by the 1st', 'One revision round', 'You own every file', 'Fixed deliverables', 'Three-month initial', 'Content planned']
+order = ['Delivery within a month', 'One revision round', 'You own every file', 'Fixed deliverables', 'Three-month initial', 'Content planned']
 s = s[:m.start(1)] + ''.join(find(t) for t in order) + s[m.end(1):]
 def glue(txt):
     txt = txt.rstrip()
