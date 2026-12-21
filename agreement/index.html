@@ -150,14 +150,15 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px
       <section class="card">
         <div class="mono label">The agreement</div>
         <div class="terms" id="terms">
-          <p>This agreement is between <b>Storygrain Creative</b> ("Storygrain," "we," "us") and the business named above ("Client," "you"). It starts on the date you sign it.</p>
+          <p>This agreement is between <b>Storygrain Creative, LLC</b> ("Storygrain," "we," "us") and the business named above ("Client," "you"). It starts on the date you sign it.</p>
 
           <h3>1. Services</h3>
-          <p id="pkgline"><b>Package.</b> We'll provide the package you selected above, as described at storygrain.co/packages on the date you sign. That description is part of this agreement.</p>
-          <p><b>Delivery.</b> Each month's content is planned before the shoot and delivered as it's ready, with everything for the month delivered by the 1st of the following month, as long as you give us what we need on time (see section 3).</p>
-          <p><b>Planning.</b> Each month starts with a planning meeting. Someone who can make final decisions about that month's content, usually the owner or another decision-maker, needs to attend, so the plan is set before we shoot.</p>
+          <p id="pkgline"><b>Package.</b> We'll provide the package you selected above, as described at storygrain.co/packages on the date you sign. That description is part of this agreement. If anything there differs from this agreement, this agreement controls.</p>
+          <p><b>Monthly cycle.</b> Your service runs in one-month cycles, starting with your first planning meeting. For example, if that meeting is January 7, your first cycle runs January 7 to February 7, and the next one starts February 7.</p>
+          <p><b>Delivery.</b> Each cycle's content is planned at its planning meeting, shot within 2 weeks of that meeting (see Shoots in section 3), and delivered as it's ready. Everything for a cycle is delivered by the end of that cycle, one month after its planning meeting, as long as you give us what we need on time (see section 3).</p>
+          <p><b>Planning.</b> Each cycle starts with a planning meeting. Your first one can run up to 90 minutes. Someone who can make final decisions about that month's content, usually the owner or another decision-maker, needs to attend, so the plan is set before we shoot.</p>
           <p><b>Revisions.</b> Each piece includes one round of revisions. More changes, or new work outside your package, are billed at our add-on rates: $150 per additional short-form video edit, $750 per long-form video edit (2 to 5 minutes), and $200 per hour for additional on-location shoot time. Websites, logos, brand identity, print design, event coverage, brand films, videos longer than 5 minutes, and any other work not listed in this agreement are quoted separately, in writing, before work starts.</p>
-          <p><b>No rollover.</b> Deliverables are monthly. Anything you don't use in a month doesn't carry over, unless the delay was caused by us.</p>
+          <p><b>No rollover.</b> Deliverables are per cycle. Anything you don't use in a cycle doesn't carry over, unless the delay was caused by us.</p>
           <p><b>Not included.</b> Paid ad spend, community management, and SEO and website work are not part of any package. Even when we post for you, replying to comments, messages and reviews on your accounts stays with you.</p>
 
           <h3>2. Fees and payment</h3>
@@ -167,7 +168,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px
           <p><b>Taxes.</b> Fees don't include any sales tax that may apply. If tax applies, it will be added to your invoice.</p>
 
           <h3>3. Working together</h3>
-          <p><b>Shoots.</b> We'll schedule each month's shoot with you in advance. If you need to reschedule, give us at least 48 hours' notice. Shoots cancelled with less notice, or missed, may count as that month's shoot time.</p>
+          <p><b>Shoots.</b> Each cycle's shoot is scheduled within 2 weeks of its planning meeting, so we have time to edit and deliver by the end of the cycle. If you need to reschedule, give us at least 48 hours' notice, and the new date still needs to fall within those 2 weeks. Shoots cancelled with less notice, or missed, may count as that cycle's shoot time. If a shoot happens more than 2 weeks after the planning meeting because of a delay on your side, that cycle's delivery date moves back by the same number of days.</p>
           <p><b>Approvals.</b> For packages where we post for you, we'll share content for approval before it goes live. If we don't hear back within 3 business days, we may treat the content as approved.</p>
           <p><b>What you provide.</b> You'll give us timely access to your location, people, products and information, plus admin or partner access to the social and ad accounts we manage for you. You're responsible for the accuracy of facts, claims and offers you give us.</p>
           <p><b>People on camera.</b> We'll ask anyone who appears on camera to sign our appearance release. You'll help us get releases from your staff and customers who appear.</p>
@@ -215,7 +216,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px
       </section>
       <input type="hidden" name="monthly_fee" id="monthly_fee">
       <input type="hidden" name="signed_at" id="signed_at">
-      <input type="hidden" name="agreement_version" value="v2 (Dec 2026)">
+      <input type="hidden" name="agreement_version" value="v3 (Dec 2026)">
       <input type="hidden" name="billing" value="portal">
       <input class="hide" type="file" name="signed_agreement" tabindex="-1" aria-hidden="true">
       <input type="hidden" name="subject" id="subject" value="Signed agreement">
@@ -229,13 +230,13 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px
     </section>
   </div>
 </main>
-<footer>Storygrain Creative &middot; Omaha, NE &middot; hello@storygrain.co</footer>
+<footer>Storygrain Creative, LLC &middot; Omaha, NE &middot; hello@storygrain.co</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <script>
 (function(){
   var FEES={Starter:'$2,000/month',Standard:'$3,500/month',Full:'$6,000/month'};
-  var VERSION='v2 (Dec 2026)';
+  var VERSION='v3 (Dec 2026)';
 
   var form=document.getElementById('agr'),pad=document.getElementById('pad'),cv=document.getElementById('sig'),ctx=cv.getContext('2d');
   var strokes=[],cur=null,err=document.getElementById('err');
@@ -245,7 +246,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px
   function pkg(){var r=form.querySelector('input[name=package]:checked');return r?r.value:'';}
   function setPkgLine(){
     var p=pkg(),el=document.getElementById('pkgline');
-    el.innerHTML='<b>Package.</b> '+(p?'We\'ll provide the <b>'+p+'</b> package at <b>'+FEES[p]+'</b>':'We\'ll provide the package you selected above')+', as described at storygrain.co/packages on the date you sign. That description is part of this agreement.';
+    el.innerHTML='<b>Package.</b> '+(p?'We\'ll provide the <b>'+p+'</b> package at <b>'+FEES[p]+'</b>':'We\'ll provide the package you selected above')+', as described at storygrain.co/packages on the date you sign. That description is part of this agreement. If anything there differs from this agreement, this agreement controls.';
   }
   form.querySelectorAll('input[name=package]').forEach(function(r){r.addEventListener('change',setPkgLine);});
 
@@ -336,14 +337,14 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px
       var L=54,W=504,y,LH=13;
       function band(){
         doc.setFillColor(45,58,51);doc.rect(0,0,612,76,'F');
-        if(logo)doc.addImage(logo,'PNG',L,24,190,28);else{doc.setTextColor(241,237,230);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('STORYGRAIN CREATIVE',L,44);}
+        if(logo)doc.addImage(logo,'PNG',L,24,190,28);else{doc.setTextColor(241,237,230);doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('STORYGRAIN CREATIVE, LLC',L,44);}
         doc.setTextColor(169,181,155);doc.setFont('courier','normal');doc.setFontSize(8.5);doc.setCharSpace(1.2);
         doc.text('CLIENT AGREEMENT',L+W,42,{align:'right'});doc.setCharSpace(0);
       }
       function foot(){
         doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(120,126,121);
         doc.text('Signed electronically at storygrain.co/agreement on '+d.stamp+'. Agreement '+VERSION+'.',L,750);
-        doc.text('Storygrain Creative  ·  Omaha, NE  ·  hello@storygrain.co',L,762);
+        doc.text('Storygrain Creative, LLC  ·  Omaha, NE  ·  hello@storygrain.co',L,762);
       }
       function need(h){if(y+h>730){foot();doc.addPage();band();doc.setTextColor(28,31,29);doc.setFont('helvetica','normal');y=110;}}
       band();
@@ -386,7 +387,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px
       y+=13;doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(28,31,29);doc.text(d.name+', '+d.title+', '+d.business,L,y);
       // Storygrain signs too: both co-founders, dated the same day.
       y+=28;if(y+88>740){foot();doc.addPage();band();y=118;}
-      doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(91,98,92);doc.setCharSpace(1);doc.text('STORYGRAIN CREATIVE',L,y);doc.setCharSpace(0);
+      doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(91,98,92);doc.setCharSpace(1);doc.text('STORYGRAIN CREATIVE, LLC',L,y);doc.setCharSpace(0);
       var top=y+8,col=[L,L+W/2+12],cw=W/2-12;
       TEAM_SIGS.forEach(function(t,i){
         var x=col[i],im=team[i],yy=top;
